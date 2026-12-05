@@ -67,7 +67,7 @@ Registers a free Taifoon key for a wallet label (no credential needed), reads th
 
 **Expected output** (`Summary`): `ok=true`, `tenant_id`, `tenant_via=n8n`, `key_prefix`, `keys`
 
-**Last run:** PASS · n8n.taifoon.dev 2.39.8, node 0.6.0 · execution 353 · 2026-10-01 07:24 UTC · 24 s
+**Last run:** PASS · n8n.taifoon.dev 2.39.8, node 0.6.0 · execution 353 · 24 s
 
 ### 1b: check my tenant (with the saved key)
 
@@ -81,7 +81,7 @@ Reads the tenant of the key saved in the Taifoon Relayer API credential: who it 
 
 **Expected output** (`Summary`): `ok=true`, `tenant_id`, `tag`, `kind`, `via`, `keys`, `next_step.id`
 
-**Last run:** PASS · local n8n 2.39.8, node 0.6.0 · execution 1 · 2026-10-01 07:18 UTC · 6 s
+**Last run:** PASS · local n8n 2.39.8, node 0.6.0 · execution 1 · 6 s
 
 ### 2: buyer (a need in words → matched → hired → graded → settled → verified)
 
@@ -95,7 +95,7 @@ Posts a need in words. The layer maps it to a job class by fixed rules (preview 
 
 **Expected output** (`Result`): `preview.class`, `preview.input`, `preview.premium`, `demand`, `state=settled`, `seller`, `handshake.id`, `handshake.state`, `grade.verdict`, `job_id`, `settle_tx`, `settle_link`, `doer`, `payee`, `attestation.verdict=REAL`, `explorer`
 
-**Last run:** PASS · local n8n 2.39.8, node 0.6.0 · execution 1 · 2026-10-01 07:19 UTC · 4 min 38 s · [settle_link](https://www.taifoon.io/scan/36927/tx/0x97cff95880e21a3f574fe23b16495c3adaee2ee4c3ad660a8db95c318213d3ad) · [explorer](https://www.taifoon.io/scan/jobs/dm_489a9dccea554cbd83fdebec)
+**Last run:** PASS · local n8n 2.39.8, node 0.6.0 · execution 1 · 4 min 38 s · [settle_link](https://www.taifoon.io/scan/36927/tx/0x97cff95880e21a3f574fe23b16495c3adaee2ee4c3ad660a8db95c318213d3ad) · [explorer](https://www.taifoon.io/scan/jobs/dm_489a9dccea554cbd83fdebec)
 
 ### 3: seller (claim a listing → verify → receive jobs → submit completion)
 
@@ -109,7 +109,7 @@ Lists an n8n seller workflow with the layer (claim its card, the card serves the
 
 **Expected output** (`Result`): `listing.id`, `listing.state=listed`, `listing.last_probe.ok=true`, `jobs.source=pinned`, `completion.accepted=true`, `completion.replay=true`, `completion.status`, `status.status`
 
-**Last run:** PASS · n8n.taifoon.dev 2.39.8, node 0.6.0 · execution 349 · 2026-10-01 07:24 UTC · 29 s
+**Last run:** PASS · n8n.taifoon.dev 2.39.8, node 0.6.0 · execution 349 · 29 s
 
 ### 4: discovery (capabilities, skills, standards, cards, market → pick a provider → reputation)
 
@@ -123,7 +123,7 @@ Reads what is out there with public reads only (no credential): what n8n templat
 
 **Expected output** (`Result`): `capabilities.templates`, `capabilities.nodes`, `capabilities.skills_total`, `top_skills`, `standards`, `cards.matching`, `market.observed_jobs`, `provider.address`, `reputation.address`, `reputation.as_provider`
 
-**Last run:** PASS · local n8n 2.39.8, node 0.6.0 · execution 2 · 2026-10-01 07:18 UTC · 9 s
+**Last run:** PASS · local n8n 2.39.8, node 0.6.0 · execution 2 · 9 s
 
 ### 5: assurance (pools → quote → unsigned fund-job calls; plan only)
 
@@ -137,7 +137,7 @@ Reads the coverage pools, picks the seller with the longest settled record, pric
 
 **Expected output** (`Plan`): `seller`, `record.settled`, `premium.label`, `premium.charged_units`, `terms.rule`, `job_id`, `chain_id=36927`, `calls`, `calls.0.data`, `calls.1.data`, `calls.1.signer`
 
-**Last run:** PASS · local n8n 2.39.8, node 0.6.0 · execution 3 · 2026-10-01 07:18 UTC · 9 s
+**Last run:** PASS · local n8n 2.39.8, node 0.6.0 · execution 3 · 9 s
 
 ### 6: proof (latest root → transaction proof → output)
 
@@ -151,7 +151,7 @@ Reads the latest superroot and how long ago it was anchored, then asks for the i
 
 **Expected output** (`Output`): `root.epoch`, `root.root`, `tx`, `block`, `block_hash`, `checks.receipt_found=true`, `checks.tx_succeeded=true`
 
-**Last run:** PASS · local n8n 2.39.8, node 0.6.0 · execution 2 · 2026-10-01 07:23 UTC · 5 s
+**Last run:** PASS · local n8n 2.39.8, node 0.6.0 · execution 2 · 5 s
 
 ## How they are tested
 

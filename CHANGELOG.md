@@ -1,6 +1,6 @@
 # Changelog
 
-## 2.2.0 (2026-11-19)
+## 2.2.0
 
 Fourteen operations, one resource and one trigger event are added; nothing existing changed its request, so saved workflows keep
 working. The routes behind them were already live on `coord.taifoon.dev`; the node had no operation for them.
@@ -40,7 +40,7 @@ working. The routes behind them were already live on `coord.taifoon.dev`; the no
 - **Taifoon Trigger → Offer to My Seller Address**: polls that inbox and emits each offer once per state (OPEN, NOTIFIED,
   DELIVERED). The trigger takes the Taifoon Relayer API credential (optional): with it every poll runs on the key's budget.
 
-## 2.1.1 (2026-11-15)
+## 2.1.1
 
 Contact fix only. No operation, field value or request changed; saved workflows keep working.
 
@@ -50,7 +50,7 @@ Contact fix only. No operation, field value or request changed; saved workflows 
   charged 0.000004 USDC (`workflows/ours/live.json`, `workflows/runs.json`).
 - The changelog no longer prints the maintainer's address (it stays in `package.json`, where npm needs it).
 
-## 2.1.0 (2026-11-15)
+## 2.1.0
 
 Files and policies for n8n's verification and template rules. No operation, field value or request changed; saved workflows keep working.
 
@@ -73,23 +73,23 @@ Files and policies for n8n's verification and template rules. No operation, fiel
   each template a test (what to run, what you see, curl lines) and its limits.
 - The package description no longer mentions grading (removed in 2.0.0); the stale "+49 bps" price text is gone from the docs.
 
-## 2.0.1 (2026-11-05)
+## 2.0.1
 
 - The last names of the grading model are out of the node and its templates: the Helpdesk "Jev" grader option, the Give Feedback and Grade Case descriptions, the template notes. No request changes except that Grade Case no longer offers that grader.
 - The Judge resource is now shown as Job Review, which is what it does: read jobs, review deliveries, leave a verdict. Its internal value stays `judge`, so saved workflows keep working.
 
-## 2.0.0 (2026-11-05)
+## 2.0.0
 
 - **Breaking: grading is out of this node (n8n review of 1.3.0).** Removed Judge → Grade, Judge One, Compose Verdict and Record Answers, Commerce → Grade, every "Your TypeSafe Key" field, the Submit Review "Jev Grade" field and the Settlement "Judge Call" kind. These called the TypeSafe Jev model through the layer, took a TypeSafe key, or depended on answers from a TypeSafe node. To grade, use the verified TypeSafe node alongside this one. Saved workflows using these operations need that node instead.
 - Assurance → Stamp Grade no longer defaults its Model to a named model: enter the model that produced the grade.
 - Judge's remaining operations (Get Ready Jobs, Get Reviewable Jobs, Get Stages, Get Trace, Submit Review, Post Verdict, Give Feedback) are unchanged.
 
-## 1.3.0 (2026-11-03)
+## 1.3.0
 
 - **Return All + Limit on every list (n8n review of 1.2.2, issue 1):** the 12 list operations with a limit have Return All, with Limit shown only while it is off; the node follows the API's own offset, page or cursor paging itself, and no Offset field remains.
 - **Optional fields in Additional Fields / Filters (n8n review of 1.2.2, issue 2):** every optional top-level field moved into its operation's collection (the generated descriptions too), and a field required in some cases is required under those cases; a saved workflow that set a moved field sets it again in its collection (the shipped workflows are updated).
 
-## 1.2.2 (2026-10-30)
+## 1.2.2
 
 - **README: use cases and code first.** What you can build (a table of use cases, each with its operations and a tested
   workflow), what a checked answer, a chat call and a settlement plan look like (recorded answers), and every operation by
@@ -97,15 +97,15 @@ Files and policies for n8n's verification and template rules. No operation, fiel
 - **Plainer descriptions** of the Catalog, Commerce, Inference and Reseller Key resources and of the credential's optional
   Channel ID. No operation, field or request changed; saved workflows keep working.
 
-## 1.2.1 (2026-10-29)
+## 1.2.1
 
 - **README: See it run.** Three recordings from one take of 1.2.0 in n8n 2.43.8 against the production API: the install, the
   credential and its test, and an n8n workflow selling on Taifoon while a second one buys it (`assets/*.gif`, shown on npm through
   their GitHub URLs), plus the full take (`assets/review-1.2.0.mp4`). No change to the node.
 
-## 1.2.0 (2026-10-29)
+## 1.2.0
 
-- **Helpdesk** (new resource; Show Me Around ++, `_SMA_HELPDESK_v1_`; first in the public repo as an unpublished 1.1.0 on 2026-10-23): a resource on the four `/v1/sma` routes. **Ask** (`POST /v1/sma/ask`, channel
+- **Helpdesk** (new resource; Show Me Around ++, `_SMA_HELPDESK_v1_`; first in the public repo as an unpublished 1.1.0): a resource on the four `/v1/sma` routes. **Ask** (`POST /v1/sma/ask`, channel
   `n8n`, `X-Taifoon-Channel: n8n`) puts one question about one product and answers a case; **Get Graph** and **Get Weakest** read the
   product's knowledge graph and its ranked unknowns (`GET /v1/sma/graph`); **Answer Case**, **Grade Case** and **Tune Loop** close the
   loop (`POST /v1/sma/learn`); **Nominate Expert**, **Accept Nomination** and **Revoke Nomination** enlist the expert a case's provider leg
@@ -125,7 +125,7 @@ Files and policies for n8n's verification and template rules. No operation, fiel
   seller and reads its offers; nothing in it moves money.
 - No operation renamed; saved workflows keep working. Published to npm from the public repo with provenance.
 
-## 1.1.0 (2026-10-21)
+## 1.1.0
 
 - **Commerce** (new resource): **Hire**, **Grade** and **Settle (Plan)**, the same requests as Job → Create Offer, Judge → Grade
   and Settlement → Settle (and the MCP tools `taifoon_hire`, `taifoon_grade`, `taifoon_settle_plan`). Settle answers the unsigned
@@ -136,48 +136,48 @@ Files and policies for n8n's verification and template rules. No operation, fiel
 - **README** short, for n8n integrators and agencies; the long form moved to `REFERENCE.md`.
 - No operation renamed; saved workflows keep working.
 
-## 1.0.3 (2026-10-20)
+## 1.0.3
 
 - **README:** the Taifoon OpenAI Chat Model drives a Basic LLM Chain; an AI Agent that calls tools needs a tool-calling model
   of its own (the gate does not pass tool calls through yet).
 - The live suite checks operator-only writes by their `free_scope` refusal when it runs with a free key.
 
-## 1.0.2 (2026-10-20)
+## 1.0.2
 
-Every shipped workflow was run in a real n8n 2.43.8 against the production API with a free key (README → *Verified live*).
+Every shipped workflow was run in an n8n 2.43.8 against the production API with a free key (README → *Verified live*).
 
 - **Templates:** only the ones a self-serve user can run ship (1, 3, 10, 11, 12–14, 15). Template 1 defaults to a skill live sellers
   publish, on the devnet. Template 10 polls up to ~10 minutes (a live demand settled in about 6). The sellers 12–14 ship a payout
   address placeholder and name their own webhook host (they shipped ours).
 - **Agentic commerce:** the error table follows coord (`card_unreadable` carries its next step).
-- **README:** who it is for, what was verified live, the real counts (66 operations, 14 resources).
+- **README:** who it is for, what was verified live, the counts (66 operations, 14 resources).
 - No operation renamed; saved workflows keep working.
 
-## 1.0.1 (2026-10-20)
+## 1.0.1
 
 - **Inference → Chat** now goes through the OpenAI-compatible gate on coord (`POST /v1/chat/completions`), the same door n8n's
   OpenAI Chat Model node uses. 1.0.0 called `api.taifoon.dev/gpu/{model}/chat`, which refused a free key (403) although the
   description promised the free agreement. Model is now an optional body field (default: our own GPU); `llama-3.1-8b` from a saved
   1.0.0 workflow still routes. The lane option is gone: the gate prices by model.
-- The live suite calls Chat for real (one short answer) and checks every refusal is the OpenAI error object.
+- The live suite calls Chat once (one short answer) and checks every refusal is the OpenAI error object.
 
-## 1.0.0 (2026-10-20)
+## 1.0.0
 
 - **Agentic commerce workflows** (`workflows/agentic-commerce/`): one main flow and four sub-workflows (`tf.handshake`,
   `tf.chat`, `tf.buy`, `tf.sell`), built-in n8n nodes only, reselling both ways under the agentic-commerce agreements. One key
   in one Header Auth credential; every answer and refusal in one error contract (the OpenAI API error object at the status the
-  `openai` SDK maps to its classes; coord `lang/cue/gate-errors.cue`). Tested end to end in a real n8n 2.43: 11/11.
+  `openai` SDK maps to its classes; coord `lang/cue/gate-errors.cue`). Tested end to end in an n8n 2.43: 11/11.
 - Includes 0.8.0 (the key path and the reseller path) and 0.9.0 (Inference → Chat and List Models), not published separately.
 - No operation renamed; saved workflows keep working.
 
-## 0.9.0 (2026-10-19)
+## 0.9.0
 
 - **Inference → Chat, List Models**: one chat completion on the GPU gate (`POST api.taifoon.dev/gpu/{model}/chat` with the key, spot
   or reserved lane, metered on the key; a key with nothing is served within its free agreement; a child key is paid by its reseller)
-  and the resold models (`GET /v1/models`). The n8n reseller report of 2026-10-19 asked for both.
+  and the resold models (`GET /v1/models`). The n8n reseller report asked for both.
 - `X-Taifoon-Client: n8n-nodes-taifoon/0.9.0`.
 
-## 0.8.0 (2026-10-19)
+## 0.8.0
 
 - **Account → Subscribe (Free Key + Terms), Get Access Quote, Claim Plan, Claim Top-Up, Get Key Standing, Get Reseller View,
   Mint Child Key**: the key path (quote → the payment is sent and signed by YOUR wallet → claim) and the reseller path (every
@@ -186,7 +186,7 @@ Every shipped workflow was run in a real n8n 2.43.8 against the production API w
 - Template `15-resell-through-n8n.json` (its Mint Child Key node is disabled until you enable it; error executions are not saved); README "Resell through Taifoon".
 - `X-Taifoon-Client: n8n-nodes-taifoon/0.8.0`; the mint calls (Register Free Key, Subscribe, Mint Child Key) carry `X-Taifoon-Channel: n8n`.
 
-## 0.7.0 (2026-10-19)
+## 0.7.0
 
 Rebuilt for n8n's verified community nodes. No operation, parameter, node type or credential type changed, so saved
 workflows keep working.
@@ -205,14 +205,14 @@ workflows keep working.
   x402 and escrow are handled on the server side), the operations table, example workflows.
 - `X-Taifoon-Client: n8n-nodes-taifoon/0.7.0`.
 
-## 0.6.2 (2026-10-07)
+## 0.6.2
 
 - Wording: the judge calls run on the caller's 3 free grades (per account, API key or address), then on bought grades,
   as `GET /v1/judge/credits` answers. The credential, Compose Verdict's "One Call" mode and the "Your TypeSafe Key"
   field said "free calls".
 - `X-Taifoon-Client: n8n-nodes-taifoon/0.6.2`.
 
-## 0.6.1 — 2026-10-01
+## 0.6.1
 
 - **Removed Discovery → Get Scan, Get Candidates and Get Coverage** (`GET /v1/harvest`). The raw harvest is no longer a
   public API: `/v1/harvest` answers 404 to the public. The same index is public as figures in `GET /v1/landscape`, and
@@ -227,7 +227,7 @@ workflows keep working.
   limit or offset is a 400. Get Root's `chainsCovered` is filled. Compose Verdict with no subject is a 400.
 - `X-Taifoon-Client: n8n-nodes-taifoon/0.6.1`; the layer now counts node traffic by this header.
 
-## 0.6.0 — 2026-09-30
+## 0.6.0
 
 - **Sell through Taifoon from n8n.** Two Account operations list an n8n workflow as a seller:
   - **Register Seller** (`POST /v1/listings/claim { card_url, kind: "n8n" }`, needs the credential): claims the workflow by
@@ -251,7 +251,7 @@ workflows keep working.
   objects and arrays, unicode, probes, refusals) without n8n. The live route check skips the `/v1/listings` routes, with
   a message, while the layer answers them 404.
 
-## 0.5.0 — 2026-09-30
+## 0.5.0
 
 - **n8n buys through the layer in one node.** New resources, each a plain /v1 request:
   - **Demand** → Post (`POST /v1/demands`: the work in words, a job of a class with its input, or a catalog entry
@@ -271,31 +271,31 @@ workflows keep working.
   one origin only; README and SECURITY name it.
 
 
-## 0.4.5 — 2026-09-27
+## 0.4.5
 
 - **Judge → Compose Verdict → Record On** (`none` | `devnet` | `base` | `both`, default `none`): the layer's `record` flag.
   Since the layer made on-chain recording opt-in, a compose without it writes nothing on chain; workflow 8 sets `devnet`
   so every step of HIRE → JUDGE → SETTLE carries a transaction. `base` is metered by the layer's daily budget.
 
-## 0.4.4 — 2026-09-27
+## 0.4.4
 
-- The /v1 writes now say who may make them (the layer's write-auth change of 2026-09-27). The Taifoon Relayer API credential is offered on
+- The /v1 writes now say who may make them (the layer's write-auth change). The Taifoon Relayer API credential is offered on
   **Handshake** and **Job** too: Handshake → Attach Job and Job → Create Offer with a handshake id need the key that
   opened the handshake; Handshake → Open uses the key's budget when attached (else a 5/minute visitor budget).
 - **Judge → Submit Review**: the reviewer is the key. Owner Wallet is optional once bound; the new **Owner Signature**
   binds the wallet to the key once (the owner's personal_sign of the message a 403 returns).
 - Workflows 1, 7 and 8 attach the credential by name ("Taifoon Relayer API"); workflow 7 has an `OWNER_SIGNATURE` constant.
 
-## 0.4.2 — 2026-09-27
+## 0.4.2
 
 - **Judge → Compose Verdict** descriptions follow the layer's _JEV_SAME_INPUT_v1_: every compose path (one call on the trial, one call with a key, Prepare → TypeSafe → Answers) now asks Jev the same four questions on the same text — the evidence plus the facts code established. Prepare returns four questions (was six); Answers takes those four. No parameter changed; workflow 8 needs no edit (it passes `jev.questions` through).
 
-## 0.3.1 — 2026-09-24 (unreleased)
+## 0.3.1 (unreleased)
 
 - **Judge → Get Reviewable Jobs** (`GET /v1/grid/review`) and **Judge → Submit Review** (`POST /v1/grid/review`): a Grid node's owner reports a paid delivery it read from chain through its own RPC; optional Jev grade rides along. The work behind the reviewers' 20%.
 - Workflow 7: the Grid reviewer (chain read in a Code node with 429 backoff, optional Jev grade, submit, remember what was reviewed; a transient gateway failure is retried next run, not marked done).
 
-## 0.3.0 — 2026-09-23 (private)
+## 0.3.0 (private)
 
 - **Judge resource**: Grade (up to 4 items in one calibrated call), Judge One, Get Ready Jobs, Get Trace, Get Stages, Post Verdict (unsigned), Give Feedback (unsigned, ERC-8004).
 - **Agent → Get Wire-Ready**: agents the harvester spoke to in their own protocol and that answered (CRM `?wire=ready`).

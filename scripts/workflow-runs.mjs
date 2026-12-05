@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// _N8N_RUNS_v1_ (2026-10-28): the README's "Workflows, tested" table from workflows/runs.json, the record of every workflow and
+// _N8N_RUNS_v1_: the README's "Workflows, tested" table from workflows/runs.json, the record of every workflow and
 // example of this package run in a fresh n8n against the production API (the site's e2e runner, run-n8n-workflows.mjs: each
 // trigger path on its own, the node from npm, webhooks fed a sample request with its expected answer, node by node).
 //   node scripts/workflow-runs.mjs           write the table between the README's markers
@@ -20,10 +20,9 @@ const needsOf = (e) => [...new Set(e.paths.flatMap((p) => (p.nodes ?? []).filter
 export function tableOf(record) {
   // a pending template (workflows/ours/pending) is not shipped: npm and the public repo leave it out, so the table does too
   const rows = Object.entries(record.files).filter(([k]) => !PENDING(k)).sort(([a], [b]) => a.localeCompare(b, 'en', { numeric: true }));
-  const at = [...new Set(rows.map(([, e]) => e.at.slice(0, 10)))].sort();
   const out = [
     MARK[0],
-    `Every workflow and example here, run in n8n ${[...new Set(rows.map(([, e]) => e.n8n))].join(', ')} with ${[...new Set(rows.map(([, e]) => e.node_package))].join(', ')} against \`coord.taifoon.dev\` (${at.join(', ')}): each trigger on its own, a webhook fed a sample request and its answer checked. *Ran up to a need* means the run stopped on something only you bring: your own key, the partner's key, or the free answers of the calling address (they renew at 00:00 UTC). The record, node by node: [\`workflows/runs.json\`](workflows/runs.json).`,
+    `Every workflow and example here, run in n8n ${[...new Set(rows.map(([, e]) => e.n8n))].join(', ')} with ${[...new Set(rows.map(([, e]) => e.node_package))].join(', ')} against \`coord.taifoon.dev\`: each trigger on its own, a webhook fed a sample request and its answer checked. *Ran up to a need* means the run stopped on something only you bring: your own key, the partner's key, or the free answers of the calling address (they renew at 00:00 UTC). The record, node by node: [\`workflows/runs.json\`](workflows/runs.json).`,
     '',
     '| Workflow | Trigger → result |',
     '|---|---|',
