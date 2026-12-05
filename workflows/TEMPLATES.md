@@ -150,7 +150,7 @@ calls are paid from your balance at your markup.
 
 **Test it:** execute the workflow with **Mint Child Key** left off. **Next steps** shows the plan quote and your reseller view.
 
-**Limits:** **Mint Child Key** ships switched off because it creates a real key. A free allowance never applies to a child key.
+**Limits:** **Mint Child Key** ships switched off because it creates a key. A free allowance never applies to a child key.
 
 
 ---
@@ -162,10 +162,10 @@ What n8n's template rules ask, and where each template answers it:
 
 | Rule | 19 · Safe Payout Desk | 16 · AI answers on one key | 26 · AI Agent on Taifoon |
 |---|---|---|---|
-| Solves a real problem, more than one API request | a whole payout list, one check per row, an IF that fails closed, a list to pay and a list held with reasons | the agreement step, the chat, the receipt; the answer reads the charge | an AI Agent with its chat model and a tool, the terms once, the key's next step in the chat |
+| Solves a problem, more than one API request | a whole payout list, one check per row, an IF that fails closed, a list to pay and a list held with reasons | the agreement step, the chat, the receipt; the answer reads the charge | an AI Agent with its chat model and a tool, the terms once, the key's next step in the chat |
 | One overview sticky note + section notes | **Start here** + 4 sections | **Start here** + 3 sections | **Start here** + 3 sections |
 | No secrets, no pinned data | one credential, selected by the user; `pinData` empty (`test/templates-ours.test.js` checks both) | the same | two credentials (OpenAI, Header Auth), both selected by the user; the same |
-| Tested from the exported JSON in a fresh n8n, the version named | n8n 2.45.5, 2026-10-29 (`ours/live.json`) | n8n 2.45.5 with `n8n-nodes-taifoon` 2.2.0, 2026-11-19 | n8n 2.45.5, 2026-11-11 (both trigger paths, `workflows/runs.json`) |
+| Tested from the exported JSON in a fresh n8n, the version named | n8n 2.45.5 (`ours/live.json`) | n8n 2.45.5 with `n8n-nodes-taifoon` 2.2.0 | n8n 2.45.5 (both trigger paths, `workflows/runs.json`) |
 | A community node is named with its version and install link | none needed (built-in nodes only) | `n8n-nodes-taifoon` 2.2.0, https://www.npmjs.com/package/n8n-nodes-taifoon | none needed (built-in nodes only) |
 
 Not submitted: **17** (the sha256 of a text) does nothing n8n's free Crypto node does not; the receipt Taifoon returns
@@ -193,7 +193,7 @@ delegated with EIP-7702), an error, a refused call, no answer, a bad row or a pr
 The workflow signs and sends nothing: hand **Ready to pay** to your own payout tool.
 
 **Price:** never typed in the template. **Price** reads the wall's own terms on every run (`GET /v1/venues?view=pipeline`) and **Rows**
-holds every row when it is above `max_usdc_per_check`; each check's receipt says what the key paid. On 2026-10-29: 0.00875 USDC a check.
+holds every row when it is above `max_usdc_per_check`; each check's receipt says what the key paid. 0.00875 USDC a check.
 
 **Set up (3 minutes):**
 1. Get a key: `POST https://coord.taifoon.dev/v1/register`.
@@ -217,7 +217,7 @@ check: a key without balance is answered `402` with the price, and nothing is ch
 (medium: held), USDC's token contract (low, but code at the address: held) and Taifoon's vault, a wallet that has sent transactions
 (low: ready to pay).
 
-**Tested:** n8n 2.45.5 on 2026-10-29, imported from the JSON into a fresh n8n, against production: three kept sales
+**Tested:** n8n 2.45.5, imported from the JSON into a fresh n8n, against production: three kept sales
 (0.008333 USDC each, the wall's price that day). Taifoon's vault went to **Ready to pay** (low, score 20); the wallet was held
 (medium, score 45) and USDC's token contract was held (low, but code at the address).
 
@@ -249,7 +249,7 @@ credential with it, select it on the three Taifoon nodes, edit **Input** and run
 **Test it:** run with the sample question: **Answer** shows the text and `charged_usdc`. Without n8n:
 `curl -s https://coord.taifoon.dev/v1/chat/completions -H 'Content-Type: application/json' -H "X-API-Key: $TAIFOON_KEY" -d '{"messages":[{"role":"user","content":"What is 17 times 24?"}],"max_tokens":64}'`.
 
-**Tested:** n8n 2.45.5 with `n8n-nodes-taifoon` 2.2.0 on 2026-11-19, against production: 85 tokens, charged 0.000019 USDC (settled to usage).
+**Tested:** n8n 2.45.5 with `n8n-nodes-taifoon` 2.2.0, against production: 85 tokens, charged 0.000019 USDC (settled to usage).
 
 ---
 
@@ -283,7 +283,7 @@ channel). When the key needs the terms or a top-up, the chat names the step (htt
 **Test it:** run **Accept the terms once**, then open the chat and ask "What is 17 times 24?": the agent answers 408. Ask "find me
 an agent that returns a sha256 digest": its tool names a checked agent with its price.
 
-**Tested:** n8n 2.45.5 on 2026-11-11, against production: the agent answered "17 multiplied by 24 is 408" and, through one call of
+**Tested:** n8n 2.45.5, against production: the agent answered "17 multiplied by 24 is 408" and, through one call of
 its tool, named a checked sha256 digest agent with its price and the call that buys it.
 
 ---

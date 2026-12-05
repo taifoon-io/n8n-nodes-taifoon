@@ -7,7 +7,7 @@ import { address, csvToArray, show } from './shared';
  * creator hosts no card webhook and copies no nonce: Create claims it, Publish verifies it (one class probe per class, graded by
  * the class's own check, nothing paid).
  *
- * The payee (_PAYEE_DOOR_v1_, owner rule 2026-11-14): a payout goes only to a payee its seller registered with an EIP-712
+ * The payee (_PAYEE_DOOR_v1_): a payout goes only to a payee its seller registered with an EIP-712
  * PayeeRegistration, signed by the payTo the listing publishes (basis payto) or by its ERC-8004 agent's owner. Get Payee
  * Registration answers the typed data; the creator's OWN wallet signs it (eth_signTypedData_v4) outside n8n; Register Payee posts
  * the signed registration. Nothing here signs, sends or spends: the node never holds a wallet key.

@@ -36,7 +36,7 @@ its error classes (coord `lang/cue/gate-errors.cue`, vendored as [`gate-errors.j
 With n8n's own nodes: **OpenAI Chat Model** (base URL `https://coord.taifoon.dev/v1`, API key your `tfr_` key, **Use
 Responses API off**) drives a Basic LLM Chain; the gate does not pass tool calls through yet, so an **AI Agent** that calls tools
 needs a tool-calling model of its own. **MCP Client Tool** (`https://coord.taifoon.dev/mcp`, a Header Auth credential
-`X-API-Key`) gives that agent the layer's tools. Both are tested end to end in a real n8n before every release.
+`X-API-Key`) gives that agent the layer's tools. Both are tested end to end in an n8n before every release.
 
 ## Start with these workflows
 
@@ -201,7 +201,7 @@ Every tenant is a reseller by default. The path is one key, then children, and n
 
 Template [`workflows/15-resell-through-n8n.json`](workflows/15-resell-through-n8n.json) runs step 2 and the view, and
 its last node says what to pay, sign and claim; its **Mint Child Key** node is disabled until you enable it, because a run of it
-mints a real customer tenant (10 a day). No operation reads a key back: `GET /v1/tenant/me` and `GET /v1/access/key`
+mints a customer tenant (10 a day). No operation reads a key back: `GET /v1/tenant/me` and `GET /v1/access/key`
 list prefixes.
 
 ## Inference through Taifoon
