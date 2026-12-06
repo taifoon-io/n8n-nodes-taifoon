@@ -23,7 +23,7 @@
 //              names the change that owns the fix (reported by the run, not failing it, until it lands)
 'use strict';
 
-const ADDR = '0x00000000000000000000000000000000000000dEaD'; // the coordination vault (ours), a real seller on Base
+const ADDR = '0x00000000000000000000000000000000000000dEaD'; // a neutral sample address
 const ZERO32 = '0x' + '00'.repeat(32);
 const SAMPLE_TX = '0xcb5b7e936b815d19da46b63cd12af1ee61728037e19e106f1c3b454bb053b6cb'; // a Base tx the proof producer holds
 const OUR_CARD = 'https://coord.taifoon.dev/v1/our-cards?card=proof';

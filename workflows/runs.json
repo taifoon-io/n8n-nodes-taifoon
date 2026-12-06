@@ -1228,7 +1228,7 @@
        "items": 1
       },
       {
-       "name": "Paid (held: Taifoon vault signer)",
+       "name": "Paid (held: Taifoon settlement signer)",
        "status": "off",
        "note": "disabled in the file (run on purpose by its owner)"
       }

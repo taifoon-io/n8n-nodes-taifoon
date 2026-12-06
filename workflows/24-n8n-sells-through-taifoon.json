@@ -368,7 +368,7 @@
     {
       "parameters": {},
       "id": "paid-held",
-      "name": "Paid (held: Taifoon vault signer)",
+      "name": "Paid (held: Taifoon settlement signer)",
       "type": "n8n-nodes-base.noOp",
       "typeVersion": 1,
       "position": [
@@ -506,7 +506,7 @@
       "main": [
         [
           {
-            "node": "Paid (held: Taifoon vault signer)",
+            "node": "Paid (held: Taifoon settlement signer)",
             "type": "main",
             "index": 0
           }
@@ -624,7 +624,7 @@
           "out": null,
           "does": "count the offers and the deliveries; the payout reads HELD until it is sent"
         },
-        "Paid (held: Taifoon vault signer)": {
+        "Paid (held: Taifoon settlement signer)": {
           "in": null,
           "out": null,
           "does": "hop PAID: never run here. Taifoon's vault signer signs the seller's share and the keyed relayer submits it (owner step keyed-payout-submit-on); n8n holds no key that moves money"
