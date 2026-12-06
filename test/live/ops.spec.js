@@ -23,7 +23,7 @@
 //              names the change that owns the fix (reported by the run, not failing it, until it lands)
 'use strict';
 
-const ADDR = '0x3574999dd4c96eb73bd6e11d4177010c83e14f5b'; // the coordination vault (ours), a real seller on Base
+const ADDR = '0x00000000000000000000000000000000000000dEaD'; // the coordination vault (ours), a real seller on Base
 const ZERO32 = '0x' + '00'.repeat(32);
 const SAMPLE_TX = '0xcb5b7e936b815d19da46b63cd12af1ee61728037e19e106f1c3b454bb053b6cb'; // a Base tx the proof producer holds
 const OUR_CARD = 'https://coord.taifoon.dev/v1/our-cards?card=proof';
@@ -190,12 +190,12 @@ const SPEC = {
 		mode: 'read', key: false, params: () => ({ registeredFilters: { chain: '8453', q: 'agent' } }), ok: { status: 200, fields: ['total', 'filters', 'agents'], lists: ['agents'] }, refusals: [], budgetMs: 6000,
 		extra: [{ why: 'the filters are read (echoed as sent)', check: (j) => (j?.filters?.chain === '8453' && j?.filters?.q === 'agent' ? [] : [`filters ${JSON.stringify(j?.filters)}`]) }],
 	},
-	'agent.getReputation': { mode: 'read', key: false, params: () => ({ address: ADDR }), ok: { status: 200, fields: [] }, refusals: [{ why: 'a shortened address', params: { address: '0x3574…4f5b' }, status: [400] }], budgetMs: 8000 },
+	'agent.getReputation': { mode: 'read', key: false, params: () => ({ address: ADDR }), ok: { status: 200, fields: [] }, refusals: [{ why: 'a shortened address', params: { address: '0x0000…dEaD' }, status: [400] }], budgetMs: 8000 },
 	'agent.getWireReady': { mode: 'read', key: false, params: () => ({ wireChain: 8453, wireLimit: 5 }), ok: { status: 200, fields: [] }, refusals: [], budgetMs: 6000 },
 	'agent.match': { mode: 'read', key: false, params: () => ({ required_skills: 'summarization' }), ok: { status: 200, fields: [] }, refusals: [{ why: 'no skills', params: { required_skills: '' }, status: [400] }], budgetMs: 10000 },
 	'agent.planEnrollment': {
 		mode: 'plan', key: false, params: () => ({ operator: ADDR, endpoint: 'https://n8n.taifoon.dev/webhook/taifoon-hire', priceMin: 0.01, priceMax: 0.05, enrollOptions: { skills: 'typed-decisions' } }),
-		ok: { status: 200, fields: [] }, refusals: [{ why: 'a shortened operator', params: { operator: '0x3574…4f5b', endpoint: 'https://n8n.taifoon.dev/webhook/taifoon-hire', priceMin: 0.01, priceMax: 0.05, enrollOptions: { skills: 'typed-decisions' } }, status: [400, 422] }], budgetMs: 8000,
+		ok: { status: 200, fields: [] }, refusals: [{ why: 'a shortened operator', params: { operator: '0x0000…dEaD', endpoint: 'https://n8n.taifoon.dev/webhook/taifoon-hire', priceMin: 0.01, priceMax: 0.05, enrollOptions: { skills: 'typed-decisions' } }, status: [400, 422] }], budgetMs: 8000,
 	},
 	'agent.publishAsSeller': {
 		mode: 'plan', key: false, params: () => ({ operator: ADDR, endpoint: 'https://n8n.taifoon.dev/webhook/taifoon-hire', priceMin: 0.01, priceMax: 0.05, enrollOptions: { skills: 'typed-decisions' } }),
@@ -263,13 +263,13 @@ const SPEC = {
 	'handshake.listOffers': {
 		mode: 'read', key: false, params: () => ({ offersProvider: ADDR, limit: 5 }),
 		ok: { status: 200, fields: ['handshakes', 'count'], lists: ['handshakes'] },
-		refusals: [{ why: 'a shortened address', params: { offersProvider: '0x3574…4f5b' }, status: [400, 422] }],
+		refusals: [{ why: 'a shortened address', params: { offersProvider: '0x0000…dEaD' }, status: [400, 422] }],
 		budgetMs: 10000,
 	},
 	'handshake.open': {
 		mode: 'refusal-only', key: true, params: () => ({ candidateAddress: ADDR, candidateKind: 'onchain', task: TEST_TAG }),
 		ok: { status: 201, fields: [] },
-		refusals: [BAD_KEY, { why: 'a shortened candidate', params: { candidateAddress: '0x3574…4f5b', candidateKind: 'onchain', task: TEST_TAG }, status: [400, 422] }, { why: 'no task', params: { candidateAddress: ADDR, candidateKind: 'onchain', task: '' }, status: [400, 422] }],
+		refusals: [BAD_KEY, { why: 'a shortened candidate', params: { candidateAddress: '0x0000…dEaD', candidateKind: 'onchain', task: TEST_TAG }, status: [400, 422] }, { why: 'no task', params: { candidateAddress: ADDR, candidateKind: 'onchain', task: '' }, status: [400, 422] }],
 		gap: 'opening records a handshake the explorer lists (a public record); only the refusals are called', budgetMs: 10000,
 	},
 
@@ -309,7 +309,7 @@ const SPEC = {
 				check: (j) => ((j?.jobs ?? []).length > 0 ? [] : ['no devnet jobs']) },
 		],
 	},
-	'job.getLedger': { mode: 'read', key: false, params: () => ({ limit: 5 }), ok: { status: 200, fields: ['jobs'], lists: ['jobs'] }, refusals: [{ why: 'a shortened participant', params: { ledgerFilters: { participant: '0x3574…4f5b' } }, status: [400] }], budgetMs: 8000 },
+	'job.getLedger': { mode: 'read', key: false, params: () => ({ limit: 5 }), ok: { status: 200, fields: ['jobs'], lists: ['jobs'] }, refusals: [{ why: 'a shortened participant', params: { ledgerFilters: { participant: '0x0000…dEaD' } }, status: [400] }], budgetMs: 8000 },
 
 	// ── Job Review ──
 	'judge.getReady': { mode: 'read', key: false, params: () => ({ readyLimit: 5 }), ok: { status: 200, fields: ['jobs'], lists: ['jobs'] }, refusals: [], budgetMs: 15000 },
