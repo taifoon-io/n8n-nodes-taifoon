@@ -1,0 +1,3 @@
+test/workflows.test.js # names a shipped workflow node; the node name is pinned by the recorded run of its bytes
+workflows/24-n8n-sells-through-taifoon.json # a shipped workflow, its bytes are pinned by a recorded e2e run (workflows/runs.json)
+workflows/runs.json # the record of those runs

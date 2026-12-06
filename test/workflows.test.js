@@ -280,7 +280,7 @@ test('24-n8n-sells-through-taifoon.json: the MCP Client nodes call the coord MCP
 	assert.deepStrictEqual(mcp.map(call), ['taifoon_op listings/claim', 'taifoon_op listings/:id/verify', 'taifoon_sell register', 'taifoon_sell inbox']);
 	assert.deepStrictEqual(wf.meta.taifoon.mcp.order, mcp.map(call));
 	const disabled = wf.nodes.filter((n) => n.disabled).map((n) => n.name);
-	assert.deepStrictEqual(disabled, ['Claim listing (MCP)', 'Verify listing (MCP)', 'Register for dispatch (MCP)', 'Paid (held: Taifoon settlement signer)']);
+	assert.deepStrictEqual(disabled, ['Claim listing (MCP)', 'Verify listing (MCP)', 'Register for dispatch (MCP)', 'Paid (held: Taifoon vault signer)']);
 	assert.ok(!mcp.some((n) => ['taifoon_buy', 'taifoon_vault', 'taifoon_orderbook', 'taifoon_hire'].includes(n.parameters.tool.value) || /signature|payment|"pay"/i.test(n.parameters.jsonInput)), 'no MCP call buys, pays, signs or reaches a vault');
 	assert.ok(!wf.nodes.some((n) => n.type === 'n8n-nodes-base.httpRequest'), 'every call to the layer is an MCP Client node');
 });
