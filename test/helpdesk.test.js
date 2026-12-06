@@ -89,7 +89,7 @@ test('Nominate: POST /sma/nominate with the SmaNominate proposal (chains and cla
 	const req = await buildRequest(
 		'helpdesk',
 		'nominate',
-		{ smaProduct: 'taifoon', smaExpert: 'key:0123456789abcdef01234567', smaPayee: '0x3574999dd4c96eb73bd6e11d4177010c83e14f5b', smaChains: 'eip155:8453, eip155:36927', smaShareBps: 5000, smaCapMicroPerPeriod: 250000000, smaPeriod: 'day', smaClasses: 'sma.case, sma.fix' },
+		{ smaProduct: 'taifoon', smaExpert: 'key:0123456789abcdef01234567', smaPayee: '0x00000000000000000000000000000000000000dEaD', smaChains: 'eip155:8453, eip155:36927', smaShareBps: 5000, smaCapMicroPerPeriod: 250000000, smaPeriod: 'day', smaClasses: 'sma.case, sma.fix' },
 		{ apiKey: KEY },
 	);
 	assert.equal(req.method, 'POST');
@@ -97,7 +97,7 @@ test('Nominate: POST /sma/nominate with the SmaNominate proposal (chains and cla
 	assert.deepEqual(req.body, {
 		product: 'taifoon',
 		expert: 'key:0123456789abcdef01234567',
-		payee: '0x3574999dd4c96eb73bd6e11d4177010c83e14f5b',
+		payee: '0x00000000000000000000000000000000000000dEaD',
 		chains: ['eip155:8453', 'eip155:36927'],
 		share_bps: 5000,
 		cap_micro_per_period: 250000000,
